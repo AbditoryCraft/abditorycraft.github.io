@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discord | Abditory Craft</title>
+    <style>
+        body {
+            background: #101914;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            display: grid;
+            place-items: center;
+            text-align: center;
+        }
+        a { color: #a4c9ac; }
+    </style>
+</head>
+<body>
+    <div>
+        <h1>ABDITORY CRAFT</h1>
+        <p id="status">Connecting to Discord...</p>
+        <a href="https://discord.com/widget?id=938487274977501285&theme=dark">
+            Join our Discord server
+        </a>
+    </div>
+
+    <script>
+        fetch("https://discord.com/api/guilds/938487274977501285/widget.json", {
+            cache: "no-store"
+        })
+        .then(response => {
+            if (!response.ok) throw new Error();
+            return response.json();
+        })
+        .then(data => {
+            if (!data.instant_invite) throw new Error();
+            window.location.replace(data.instant_invite);
+        })
+        .catch(() => {
+            document.getElementById("status").textContent =
+                "Please use the link below to join Discord.";
+        });
+    </script>
+</body>
+</html>
